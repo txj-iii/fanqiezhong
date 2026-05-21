@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+.DS_Store
+~/.pomodoro_config.json
+~/.pomodoro_daily.json
