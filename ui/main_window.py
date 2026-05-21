@@ -9,8 +9,8 @@ from .settings_dialog import SettingsDialog
 
 FONT_BTN = ("Helvetica", 10)
 FONT_STAT = ("Helvetica", 9)
-COLOR_BTN_FOCUS = "#e34f4f"
-COLOR_BTN_BREAK = "#4a9e6b"
+COLOR_BTN_FOCUS = "#e88383"
+COLOR_BTN_BREAK = "#7bc49a"
 
 
 class MainWindow(tk.Tk):
@@ -22,7 +22,7 @@ class MainWindow(tk.Tk):
         self._after_id = None
 
         self.title("番茄钟")
-        self.geometry("320x200")
+        self.geometry("350x420")
         self.resizable(False, False)
         self.configure(bg=COLOR_BG)
 
@@ -49,7 +49,7 @@ class MainWindow(tk.Tk):
             command=self._toggle_start,
             width=8, relief=tk.FLAT,
             bg=COLOR_BTN_FOCUS, fg="white",
-            activebackground="#c43e3e", activeforeground="white",
+            activebackground="#c97070", activeforeground="white",
             cursor="hand2"
         )
         self._start_btn.pack(side=tk.LEFT, padx=3)
@@ -113,7 +113,8 @@ class MainWindow(tk.Tk):
 
     def _update_ui(self):
         rem = self.timer.remaining
-        self.display.update_time(rem)
+        total = self.timer._duration()
+        self.display.update_time(rem, total)
         self.display.update_stage(self.timer.stage)
         self.display.update_dots(self.timer.pomodoro_count)
         self._stat_label.config(text=f"今日完成: {self._pomodoro_count}")
@@ -129,7 +130,7 @@ class MainWindow(tk.Tk):
     def _update_button_style(self):
         is_focus = self.timer.stage == Stage.FOCUS
         color = COLOR_BTN_FOCUS if is_focus else COLOR_BTN_BREAK
-        active = "#c43e3e" if is_focus else "#3d8a5a"
+        active = "#c97070" if is_focus else "#6baa80"
         self._start_btn.config(bg=color, activebackground=active)
 
     def _toggle_start(self):
